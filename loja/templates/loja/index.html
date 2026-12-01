@@ -1,0 +1,94 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Padaria Pão & Cia</title>
+    <link rel="stylesheet" href="{% static 'loja/css/style.css' %}" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="container">
+        <h1>🥖 Pão & Cia</h1>
+
+        <nav>
+          <a href="/">Início</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="banner">
+      <div class="banner-conteudo">
+        <h2>O sabor de um pão fresquinho todos os dias!</h2>
+        <p>Qualidade, carinho e tradição em cada produto.</p>
+        <a href="#produtos" class="botao">Conheça nosso cardápio</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="sobre container">
+      <h2>Bem-vindo à Pão & Cia!</h2>
+      <p>
+        Nossa padaria oferece produtos fresquinhos, preparados com qualidade e
+        dedicação. Faça seu pedido online e receba mais comodidade!
+      </p>
+    </section>
+
+    <section id="produtos" class="produtos container">
+      <h2>Nossos produtos</h2>
+
+      <div class="filtros-categorias">
+        <a href="/" class="filtro-categoria">Todos</a>
+
+        {% for codigo, nome in categorias %}
+        <a href="/?categoria={{ codigo }}" class="filtro-categoria">
+          {{ nome }}
+        </a>
+        {% endfor %}
+      </div>
+
+      <div class="lista-produtos">
+        {% for produto in produtos %}
+        <div class="produto">
+          {% if produto.imagem %}
+          <img
+            src="{{ produto.imagem }}"
+            alt="{{ produto.nome }}"
+            class="imagem-produto"
+          />
+          {% else %}
+          <div class="produto-imagem">🥖</div>
+          {% endif %}
+
+          <h3>{{ produto.nome }}</h3>
+          <p>{{ produto.descricao }}</p>
+          <strong>R$ {{ produto.preco }}</strong>
+        </div>
+        {% empty %}
+        <p>Nenhum produto cadastrado no momento.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="pedido-whatsapp container">
+      <h2>Gostou dos nossos produtos?</h2>
+      <p>Faça seu pedido sem sair de casa!</p>
+
+      <a
+        href="https://wa.me/5561999999999?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido."
+        target="_blank"
+        class="botao-whatsapp"
+      >
+        Fazer pedido pelo WhatsApp
+      </a>
+    </section>
+
+    <footer id="contato">
+      <p>Padaria Pão & Cia - Todos os direitos reservados.</p>
+      <p>Faça seu pedido e aproveite!</p>
+    </footer>
+  </body>
+</html>
